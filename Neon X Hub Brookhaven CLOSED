@@ -1,0 +1,91 @@
+--// CONFIGURAÇÕES
+local discordLink = "https://discord.gg/d5yuuHfVM"
+local musicaID = "rbxassetid://83797836818857" -- exemplo de música funcional
+
+--// GUI BASE
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "NeonX_OfflineScreen"
+ScreenGui.IgnoreGuiInset = true
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local Fundo = Instance.new("Frame")
+Fundo.Size = UDim2.new(1,0,1,0)
+Fundo.BackgroundColor3 = Color3.new(0,0,0)
+Fundo.Parent = ScreenGui
+
+--// TEXTO AVISO
+local Aviso = Instance.new("TextLabel")
+Aviso.Size = UDim2.new(0.9,0,0.45,0)
+Aviso.Position = UDim2.new(0.5,-400,0.15,0)
+Aviso.BackgroundTransparency = 1
+Aviso.Text = [[🚧 Neon X Hub está oficialmente fora do ar para a atualização V3 🚧
+
+Estamos trabalhando intensamente para entregar uma atualização revolucionária,
+com novas funções, otimizações, segurança aprimorada e uma interface totalmente redesenhada.
+
+Nosso objetivo é proporcionar a melhor experiência possível para todos os usuários.
+Agradecemos muito pela paciência e apoio! 💙
+
+🔐 A nova versão virá com sistema de Key moderno e rápido.
+📌 Em breve será lançado um tutorial completo no YouTube ensinando como pegar a Key.
+
+Voltaremos com novidades incríveis. Fiquem ligados!]]
+Aviso.TextColor3 = Color3.fromRGB(255,255,255)
+Aviso.TextScaled = true
+Aviso.Font = Enum.Font.GothamBold
+Aviso.TextWrapped = true
+Aviso.Parent = Fundo
+
+--// BOTÃO DISCORD
+local BtnDiscord = Instance.new("TextButton")
+BtnDiscord.Size = UDim2.new(0,300,0,50)
+BtnDiscord.Position = UDim2.new(0.5,-150,0.65,0)
+BtnDiscord.BackgroundColor3 = Color3.fromRGB(0,122,255)
+BtnDiscord.Text = "🌐 Entrar no Discord"
+BtnDiscord.TextScaled = true
+BtnDiscord.Font = Enum.Font.GothamBold
+BtnDiscord.Parent = Fundo
+
+BtnDiscord.MouseButton1Click:Connect(function()
+    setclipboard(discordLink)
+end)
+
+--// BOTÃO EU ENTENDO (30)
+local BtnEntendo = Instance.new("TextButton")
+BtnEntendo.Size = UDim2.new(0,300,0,50)
+BtnEntendo.Position = UDim2.new(0.5,-150,0.75,0)
+BtnEntendo.BackgroundColor3 = Color3.fromRGB(70,70,70)
+BtnEntendo.Text = "Eu Entendo (30)"
+BtnEntendo.TextScaled = true
+BtnEntendo.Font = Enum.Font.GothamBold
+BtnEntendo.AutoButtonColor = false
+BtnEntendo.Active = false
+BtnEntendo.Parent = Fundo
+
+--// CONTADOR
+local tempo = 30
+task.spawn(function()
+    while tempo > 0 do
+        BtnEntendo.Text = "Eu Entendo ("..tempo..")"
+        tempo -= 1
+        task.wait(1)
+    end
+
+    BtnEntendo.Text = "Eu Entendo"
+    BtnEntendo.Active = true
+    BtnEntendo.BackgroundColor3 = Color3.fromRGB(0,255,0)
+
+    -- Agora que o tempo acabou, conectamos o evento de click
+    BtnEntendo.MouseButton1Click:Connect(function()
+        ScreenGui:Destroy()
+    end)
+end)
+
+--// Música fundo
+local Sound = Instance.new("Sound")
+Sound.SoundId = musicaID
+Sound.Volume = 1
+Sound.Looped = true
+Sound.Parent = game:GetService("SoundService")
+Sound:Play()
